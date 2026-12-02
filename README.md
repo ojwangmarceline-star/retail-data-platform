@@ -13,7 +13,7 @@ Our team extracts the 7 source tables incrementally via Airbyte Cloud, loads raw
 - [x] Scalable Project Folder Structure: Created dedicated directories for documentation (`docs/`), SQL scripts (`sql/`), Airbyte configurations (`airbyte/`), and runtime logs (`logs/`).
 - [x] Security & Environment Templates: Configured `.gitignore` to protect local credentials (`.env`), Python virtual environments (`.venv/`), and dbt build artifacts, and created `.env.example` 
 - [x] Dependency Specification: Created `requirements.txt` specifying `dbt-postgres`, `python-dotenv`, and `psycopg2-binary` for reproducible local environments.
-- [x] Next Step: Created and activated the local Python virtual environment (`.venv`) and install `dbt-postgres` and required packages from `requirements.txt`.
+- [x] Virtual Environment & dbt Installation: Created and activated the local Python virtual environment (`.venv`) and verified `dbt-core` and `dbt-postgres` installation (`dbt --version`).
 
 ### Commands Executed For set up and initialization 
 ####  Git Bash (Windows / Mac/linux)
