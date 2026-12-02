@@ -1,0 +1,3 @@
+﻿dbt-postgres
+python-dotenv
+psycopg2-binary
