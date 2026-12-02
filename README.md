@@ -7,7 +7,42 @@ Our team extracts the 7 source tables incrementally via Airbyte Cloud, loads raw
 
 ---
 
-## 2. System Architecture
+## 2. Project Setup & Virtual Environment Initialization
+- [x] Repository & Branch Initialization: Created the `retail-data-platform` Git repository on the `main` branch and connected it to GitHub.
+- [x] Team Collaboration & Access: Sent GitHub collaborator invitations to all 4 team members so the group can coordinate work via branches and pull requests.
+- [x] Scalable Project Folder Structure: Created dedicated directories for documentation (`docs/`), SQL scripts (`sql/`), Airbyte configurations (`airbyte/`), and runtime logs (`logs/`).
+- [x] Security & Environment Templates: Configured `.gitignore` to protect local credentials (`.env`), Python virtual environments (`.venv/`), and dbt build artifacts, and created `.env.example` 
+- [x] Dependency Specification: Created `requirements.txt` specifying `dbt-postgres`, `python-dotenv`, and `psycopg2-binary` for reproducible local environments.
+- [x] Next Step: Created and activated the local Python virtual environment (`.venv`) and install `dbt-postgres` and required packages from `requirements.txt`.
+
+### Commands Executed For set up and initialization 
+####  Git Bash (Windows / Mac/linux)
+```bash
+# 1. Initialize project folder and Git repository
+mkdir retail-data-platform
+cd retail-data-platform
+git init -b main
+
+# 2. Create project folder structure and starter files
+mkdir -p docs sql airbyte logs
+touch README.md .env .env.example .gitignore requirements.txt docs/warehouse_erd.md sql/analysis_queries.sql sql/warehouse_ddl.sql
+
+# 3. Stage, commit, and push initial setup to GitHub
+- `git add .` — Stages all new and modified files (excluding items listed in `.gitignore`) for commit.
+- `git commit -m "chore: initial repo structure and kickoff report"` — Saves a snapshot of the staged files to local Git history with a descriptive message.
+- `git remote add origin <your-repo-url>` — Links your local repository to your remote GitHub repository.
+- `git push -u origin main` — Uploads your local `main` branch and commits to GitHub so teammates can access them.
+
+#### 4. Set Up Python Virtual Environment & Install dbt (Git Bash)
+- `python -m venv .venv` — Creates an isolated Python virtual environment inside a `.venv` folder so project packages stay separate from global system packages. (On Mac/Linux, use `python3 -m venv .venv`.)
+- `source .venv/Scripts/activate` — Activates the virtual environment in Git Bash on Windows so all `python` and `pip` commands run inside `.venv`. (On Mac/Linux, use `source .venv/bin/activate`.)
+- `pip install -r requirements.txt` — Installs `dbt-postgres`, `python-dotenv`, and `psycopg2-binary` listed in `requirements.txt`.
+- `dbt --version` — Verifies that `dbt-core` and the PostgreSQL adapter (`dbt-postgres`) installed properly.
+
+
+---
+
+## 3. System Architecture
 ```text
 Source DB (Supabase PostgreSQL — schema: shop) [Read-Only]
        │
@@ -25,7 +60,7 @@ SQL Business Analysis (sql/analysis_queries.sql — 5 Business Questions)
 
 ---
 
-## 3. Data Model Design (Star Schema)
+## 4. Data Model Design (Star Schema)
 - Full Warehouse ERD: See [`docs/warehouse_erd.md`](docs/warehouse_erd.md)
 - Fact Table Grain (`fact_order_items`): One row represents a single product line item (`order_item_id`) within a customer order. Choosing the line-item grain enables both product-level analysis and order-level rollups.
 - Historical Pricing Decision: `fact_order_items` preserves `unit_price` and `discount_pct` at the time of purchase so historical revenue calculations remain accurate even when catalog prices change in `dim_product`.
@@ -33,7 +68,7 @@ SQL Business Analysis (sql/analysis_queries.sql — 5 Business Questions)
 
 ---
 
-## 4. Team Roles & Execution Plan (5 Members)
+## 5. Team Roles & Execution Plan (5 Members)
 
 | Role | Responsibilities |
 | :--- | :--- |
@@ -45,7 +80,7 @@ SQL Business Analysis (sql/analysis_queries.sql — 5 Business Questions)
 
 ---
 
-## 5. Folder Structure
+## 6. Folder Structure
 ```text
 retail-data-platform/
 ├── README.md
@@ -72,7 +107,7 @@ retail-data-platform/
 ## 6. Setup & How to Run
 1. Clone & Create Virtual Environment:
    ```bash
-   git clone <https://github.com/ojwangmarceline-star/retail-data-platform.git>
+   git clone <https://github.com/ojwangmarceline-star/retail-data-platform.git>(your_repo-url)
    cd retail-data-platform
    python -m venv .venv
    .venv\Scripts\activate
