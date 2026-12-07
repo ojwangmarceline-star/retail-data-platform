@@ -66,10 +66,11 @@ erDiagram
 ```
 
 ## Grain Statement
-* **Grain of `fact_order_items`:** **One row per line item (`order_item_id`) within a customer order.**
-* Why this grain: `order_items` is the most granular transactional table in the source system. Modeling at the order-item grain preserves full detail (exact product sold, quantity, item-level discount, unit price, and cost) while allowing analysts to roll up metrics cleanly to the order, customer, product, category, or date level.
+* Grain of `fact_order_items`:One row equals one product line item inside a customer order.
+* Why: Keeping data at the line-item level lets us see the exact products, quantities, and discounts for every purchase, while still letting us roll numbers up to total orders, customers, or dates.
 
 ## Key Design Decisions
-1. **Surrogate Keys (`_sk`) vs. Natural Keys (`_id`):** Every dimension uses a deterministic surrogate key generated via `dbt_utils.generate_surrogate_key` (or MD5 hash) alongside the source natural key (`customer_id`, `product_id`). This decouples the warehouse from source system IDs and prepares the dimensions for historical tracking.
-2. **Denormalizing Dimensions (`categories` into `dim_products`, `addresses` into `dim_customers`):** Instead of creating a snowflake schema, product categories are joined directly into `dim_products`, and each customer's default/primary shipping location (`city`, `state`, `country`) is joined into `dim_customers`. This reduces joins for analysts and speeds up BI queries.
-3. **Preserving Transaction-Time Prices in the Fact Table:** Product prices change over time. `fact_order_items` stores the `unit_price` and `discount_pct` captured at the moment of the order rather than relying on `dim_products.current_unit_price`, ensuring historical revenue and profit calculations remain accurate.
+1. Surrogate Keys (`_sk`) vs. Natural Keys (`_id`): We created our own warehouse IDs (`customer_sk`, `product_sk`, `date_sk`) instead of relying only on the source database IDs. This keeps our warehouse organized and protects it if the source system ever resets or changes its IDs.
+2. Combining Related Tables (Denormalization):We merged `categories` directly into `dim_products`, and merged each customer's main `addresses` info (city and country) directly into `dim_customers`. This means analysts need fewer joins when writing reports.
+3. Saving the Price at Purchase Time: Product prices can change over time. By storing the exact `unit_price` and `discount_pct` inside `fact_order_items` at the time the order happened, past sales reports stay accurate even when a product's current price changes later.
+
