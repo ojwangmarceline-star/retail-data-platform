@@ -34,7 +34,6 @@ Data Warehouse (PostgreSQL: retail_dw - schema: analytics)
 SQL Business Analysis (sql/analysis_queries.sql)
 ```
 
-<!-- EMBED YOUR ARCHITECTURE DIAGRAM PNG BELOW -->
 ![Architecture Diagram](C:\Users\ojwan\retail-data-platform\Retail_data_platform\docs\architecture.png\Screenshot_14-12-2026_212451_localhost.jpeg)
 
 ---
