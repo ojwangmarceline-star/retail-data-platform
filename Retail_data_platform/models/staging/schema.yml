@@ -1,0 +1,91 @@
+version: 2
+
+sources:
+  - name: staging_schema
+    schema: staging
+    description: "Raw e-commerce tables loaded into PostgreSQL."
+    loaded_at_field: updated_at
+    freshness:
+      warn_after:
+        count: 12
+        period: hour
+      error_after:
+        count: 24
+        period: hour
+    tables:
+      - name: customers
+      - name: addresses
+      - name: categories
+      - name: products
+      - name: orders
+      - name: order_items
+      - name: payments
+
+models:
+  - name: stg_customers
+    description: "Cleaned and deduplicated customer profiles."
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_addresses
+    description: "Cleaned and deduplicated customer and shipping addresses."
+    columns:
+      - name: address_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_categories
+    description: "Cleaned and deduplicated product categories."
+    columns:
+      - name: category_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_products
+    description: "Cleaned and deduplicated product catalog."
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_orders
+    description: "Cleaned and deduplicated order headers."
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: order_status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['completed', 'cancelled', 'pending', 'refunded', 'shipped', 'unknown']
+
+  - name: stg_order_items
+    description: "Cleaned and deduplicated order line items."
+    columns:
+      - name: order_item_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_payments
+    description: "Cleaned and deduplicated payment records."
+    columns:
+      - name: payment_id
+        tests:
+          - unique
+          - not_null
+      - name: payment_status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['successful', 'pending', 'failed', 'unknown']
