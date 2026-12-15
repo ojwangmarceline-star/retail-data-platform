@@ -1,5 +1,5 @@
 import psycopg2
-from Retail_data_platform.src.src.config import SOURCE_DB, WAREHOUSE_DB
+from src.config import SOURCE_DB, WAREHOUSE_DB
 
 
 def get_source_connection():

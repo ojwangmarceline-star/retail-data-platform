@@ -1,7 +1,7 @@
 import time
 import pandas as pd
-from Retail_data_platform.src.src.db import get_source_connection
-from Retail_data_platform.src.src.logger import get_logger
+from src.db import get_source_connection
+from src.logger import get_logger
 
 logger = get_logger("extract")
 
