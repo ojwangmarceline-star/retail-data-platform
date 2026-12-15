@@ -7,3 +7,8 @@ dbt_project/logs/
 __pycache__/
 *.pyc
 .env
+.vscode/
+*.code-workspace
+Retail_data_platform/target/
+Retail_data_platform/dbt_packages/
+Retail_data_platform/logs/
