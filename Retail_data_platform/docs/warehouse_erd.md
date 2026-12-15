@@ -2,9 +2,33 @@
 
 ```mermaid
 erDiagram
-    dim_customer ||--o{ fact_orders : "customer_sk"
-    dim_product ||--o{ fact_orders : "product_sk"
-    dim_date ||--o{ fact_orders : "date_sk"
+    fact_order_items }o--|| dim_customer : "customer_sk"
+    fact_order_items }o--|| dim_product : "product_sk"
+    fact_order_items }o--|| dim_date : "date_sk"
+
+    fact_order_items {
+        bigint order_item_id PK
+        varchar customer_sk FK
+        varchar product_sk FK
+        int date_sk FK
+        bigint order_id
+        varchar order_status
+        boolean is_valid_order
+        varchar shipping_city
+        varchar shipping_country
+        int quantity
+        numeric unit_price
+        numeric discount_pct
+        numeric gross_line_amount
+        numeric discount_amount
+        numeric net_line_amount
+        numeric recognized_revenue
+        numeric order_total_amount
+        numeric total_paid_amount
+        int payment_attempts
+        varchar payment_methods
+        timestamptz updated_at
+    }
 
     dim_customer {
         varchar customer_sk PK
@@ -15,8 +39,8 @@ erDiagram
         date signup_date
         boolean is_active
         varchar city
-        varchar region
         varchar country
+        varchar region
         timestamptz updated_at
     }
 
@@ -50,28 +74,8 @@ erDiagram
         varchar day_short
         boolean is_weekend
     }
-
-    fact_orders {
-        bigint order_item_id PK
-        varchar customer_sk FK
-        varchar product_sk FK
-        int date_sk FK
-        bigint order_id
-        varchar order_status
-        boolean is_valid_order
-        varchar shipping_city
-        varchar shipping_country
-        int quantity
-        numeric unit_price
-        numeric discount_pct
-        numeric gross_line_amount
-        numeric discount_amount
-        numeric net_line_amount
-        numeric recognized_revenue
-        numeric order_total_amount
-        numeric total_paid_amount
-        int payment_attempts
-        varchar payment_methods
-        timestamptz updated_at
-    }
 ```
+
+## Fact Table Grain & Design Decision
+* Grain:One row in `fact_order_items` represents one line item (`order_item_id`) within a customer order.
+* **Design Decision: Order-level status (`order_status`, `is_valid_order`), shipping location (`shipping_city`, `shipping_country`), and aggregated payment metrics (`total_paid_amount`, `payment_attempts`, `payment_methods`) are denormalized directly onto `fact_order_items`. This avoids multi-fact fan-out joins during BI analysis while preserving clean star-schema joins to `dim_customer`, `dim_product`, and `dim_date`.
