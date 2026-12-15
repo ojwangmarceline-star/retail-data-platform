@@ -1,7 +1,7 @@
 import time
 import pandas as pd
-from src.db import get_source_connection
-from src.logger import get_logger
+from Retail_data_platform.src.src.db import get_source_connection
+from Retail_data_platform.src.src.logger import get_logger
 
 logger = get_logger("extract")
 
@@ -17,6 +17,9 @@ TABLES = [
 
 
 def extract_table(table_name: str, last_watermark=None, retries: int = 3) -> pd.DataFrame:
+    if retries < 1:
+        raise ValueError("retries must be at least 1")
+
     for attempt in range(1, retries + 1):
         try:
             with get_source_connection() as conn:
@@ -35,3 +38,5 @@ def extract_table(table_name: str, last_watermark=None, retries: int = 3) -> pd.
                 logger.error(f"All retries failed for {table_name}")
                 raise
             time.sleep(2 ** attempt)
+
+    raise RuntimeError(f"Failed to extract {table_name}")

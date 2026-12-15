@@ -1,7 +1,7 @@
 import pandas as pd
 from psycopg2.extras import execute_values
-from src.db import get_warehouse_connection
-from src.logger import get_logger
+from Retail_data_platform.src.src.db import get_warehouse_connection
+from Retail_data_platform.src.src.logger import get_logger
 
 logger = get_logger("load")
 

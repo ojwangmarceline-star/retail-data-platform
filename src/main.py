@@ -1,6 +1,6 @@
-from src.extract import TABLES, extract_table
-from src.load import get_watermark, init_staging_schema, upsert_dataframe
-from src.logger import get_logger
+from Retail_data_platform.src.src.extract import TABLES, extract_table
+from Retail_data_platform.src.src.load import get_watermark, init_staging_schema, upsert_dataframe
+from Retail_data_platform.src.src.logger import get_logger
 
 logger = get_logger("pipeline")
 
